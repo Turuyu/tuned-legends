@@ -19,9 +19,9 @@
 }
 
 .btn-primary {
-  background: var(--neon-red);
+  background: var(--neon-green);
   color: var(--black);
-  box-shadow: 0 0 20px rgba(255, 23, 68, 0.3);
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.3);
 }
 
 .btn-primary:hover {
@@ -33,7 +33,7 @@
 .btn-outline {
   background: transparent;
   color: var(--white);
-  border: 2px solid var(--neon-red);
+  border: 2px solid var(--neon-green);
   clip-path: none;
 }
 
@@ -58,9 +58,9 @@
 }
 
 .about-tag:hover {
-  border-color: var(--neon-red);
-  color: var(--neon-red);
-  box-shadow: 0 0 15px rgba(255, 23, 68, 0.3);
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+  box-shadow: 0 0 15px rgba(57, 255, 20, 0.3);
 }
 
 /* === BUILD YEAR BADGE === */
@@ -73,10 +73,10 @@
   letter-spacing: 0.1em;
   padding: 0.4rem 0.8rem;
   background: rgba(10, 10, 10, 0.9);
-  border: 1px solid var(--neon-red);
-  color: var(--neon-red);
+  border: 1px solid var(--neon-green);
+  color: var(--neon-green);
   z-index: 2;
-  text-shadow: 0 0 8px var(--neon-red);
+  text-shadow: 0 0 8px var(--neon-green);
   clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
 }
 
@@ -89,13 +89,13 @@
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: rgba(255, 23, 68, 0.9);
+  background: rgba(57, 255, 20, 0.9);
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 0;
   transition: opacity 0.3s ease;
-  box-shadow: 0 0 20px rgba(255, 23, 68, 0.5);
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.5);
 }
 
 .content-card:hover .play-btn { opacity: 1; }
@@ -113,7 +113,7 @@
 /* === STICKER ELEMENTS === */
 .sticker {
   position: absolute;
-  background: var(--neon-red);
+  background: var(--neon-green);
   color: var(--black);
   font-family: 'Permanent Marker', cursive;
   padding: 0.3rem 0.8rem;
@@ -147,8 +147,8 @@
 .scroll-line {
   width: 2px;
   height: 60px;
-  background: linear-gradient(to bottom, var(--neon-red), transparent);
-  box-shadow: 0 0 10px var(--neon-red);
+  background: linear-gradient(to bottom, var(--neon-green), transparent);
+  box-shadow: 0 0 10px var(--neon-green);
   animation: scrollPulse 2s ease infinite;
 }
 

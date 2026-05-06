@@ -12,13 +12,13 @@
   --gray-600: #555;
   --gray-400: #999;
   --white: #f0f0f0;
-  /* JDM Underground palette — red, white, black */
-  --neon-red: #ff1744;
+  /* NFS Unbound authentic palette — green, cyan, white */
+  --neon-green: #39ff14;
   --neon-blue: #00d4ff;
   --neon-yellow: #ffe600;
   --neon-orange: #ff6b2b;
   --neon-purple: #b44dff;
-  --accent: var(--neon-red);
+  --accent: var(--neon-green);
   --accent-secondary: var(--neon-blue);
   --gold: #d4a853;
 }

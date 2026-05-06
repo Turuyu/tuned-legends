@@ -35,7 +35,7 @@ document.querySelectorAll('.build-card, .content-card, .merch-item, .btn, .socia
   el.addEventListener('mouseleave', () => {
     ring.style.width = '40px';
     ring.style.height = '40px';
-    ring.style.borderColor = 'var(--neon-red)';
+    ring.style.borderColor = 'var(--neon-green)';
     dot.style.transform = 'scale(1)';
   });
 });
