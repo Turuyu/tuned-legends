@@ -1,0 +1,64 @@
+/* ========================================
+   BASE — Variables, resets, body, typography
+   ======================================== */
+
+/* === DESIGN TOKENS === */
+:root {
+  --black: #0a0a0a;
+  --dark: #111111;
+  --gray-900: #1a1a1a;
+  --gray-800: #2a2a2a;
+  --gray-700: #333;
+  --gray-600: #555;
+  --gray-400: #999;
+  --white: #f0f0f0;
+  /* JDM Underground palette — red, white, black */
+  --neon-red: #ff1744;
+  --neon-blue: #00d4ff;
+  --neon-yellow: #ffe600;
+  --neon-orange: #ff6b2b;
+  --neon-purple: #b44dff;
+  --accent: var(--neon-red);
+  --accent-secondary: var(--neon-blue);
+  --gold: #d4a853;
+}
+
+/* === RESET === */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+/* === BODY === */
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* === NOISE TEXTURE OVERLAY === */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* === SCANLINE EFFECT === */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.04) 2px,
+    rgba(0, 0, 0, 0.04) 4px
+  );
+  pointer-events: none;
+  z-index: 9998;
+}

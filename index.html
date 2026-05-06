@@ -3,587 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TUNED — Legends of the Scene</title>
+  <meta name="description" content="Kenyi Nakamura — No parar hasta ser leyenda. Armado, no comprado.">
+  <title>KENYI NAKAMURA — No Parar Hasta Ser Leyenda</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --black: #0a0a0a;
-      --dark: #111111;
-      --gray-900: #1a1a1a;
-      --gray-800: #2a2a2a;
-      --gray-600: #555;
-      --gray-400: #999;
-      --white: #f0f0f0;
-      --neon-red: #ff2d55;
-      --neon-cyan: #00f0ff;
-      --neon-yellow: #ffe600;
-      --neon-orange: #ff6b2b;
-      --neon-purple: #b44dff;
-      --accent: var(--neon-red);
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--black);
-      color: var(--white);
-      font-family: 'Outfit', sans-serif;
-      font-weight: 300;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    /* === NOISE TEXTURE OVERLAY === */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 9999;
-    }
-
-    /* === CUSTOM CURSOR === */
-    .cursor-dot {
-      width: 8px; height: 8px;
-      background: var(--neon-red);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 10000;
-      mix-blend-mode: difference;
-      transition: transform 0.15s ease;
-    }
-
-    .cursor-ring {
-      width: 40px; height: 40px;
-      border: 1.5px solid var(--neon-red);
-      border-radius: 50%;
-      position: fixed;
-      pointer-events: none;
-      z-index: 10000;
-      mix-blend-mode: difference;
-      transition: transform 0.3s ease, width 0.3s ease, height 0.3s ease;
-      transform: translate(-50%, -50%);
-    }
-
-    /* === HERO === */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      padding: 2rem;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse at 20% 50%, rgba(255, 45, 85, 0.15) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 50%, rgba(0, 240, 255, 0.1) 0%, transparent 50%),
-        radial-gradient(ellipse at 50% 100%, rgba(255, 230, 0, 0.08) 0%, transparent 40%);
-    }
-
-    .hero-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
-    }
-
-    .hero-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.4em;
-      text-transform: uppercase;
-      color: var(--neon-cyan);
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      animation: fadeUp 0.8s ease 0.3s forwards;
-    }
-
-    .hero-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(5rem, 15vw, 14rem);
-      line-height: 0.85;
-      letter-spacing: -0.02em;
-      text-align: center;
-      position: relative;
-      opacity: 0;
-      animation: fadeUp 1s ease 0.5s forwards;
-    }
-
-    .hero-title span {
-      display: block;
-      background: linear-gradient(180deg, var(--white) 0%, var(--gray-400) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero-title .accent {
-      background: linear-gradient(90deg, var(--neon-red), var(--neon-orange));
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-sub {
-      font-size: clamp(1rem, 2vw, 1.4rem);
-      color: var(--gray-400);
-      max-width: 600px;
-      text-align: center;
-      margin-top: 2rem;
-      opacity: 0;
-      animation: fadeUp 0.8s ease 0.8s forwards;
-    }
-
-    .scroll-indicator {
-      position: absolute;
-      bottom: 3rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.5rem;
-      opacity: 0;
-      animation: fadeUp 0.8s ease 1.2s forwards;
-    }
-
-    .scroll-indicator span {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--gray-600);
-    }
-
-    .scroll-line {
-      width: 1px;
-      height: 60px;
-      background: linear-gradient(to bottom, var(--neon-red), transparent);
-      animation: scrollPulse 2s ease infinite;
-    }
-
-    @keyframes scrollPulse {
-      0%, 100% { opacity: 1; transform: scaleY(1); }
-      50% { opacity: 0.3; transform: scaleY(0.6); }
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* === SECTION HEADERS === */
-    .section-header {
-      padding: 6rem 2rem 3rem;
-      max-width: 1400px;
-      margin: 0 auto;
-    }
-
-    .section-number {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      color: var(--neon-cyan);
-      letter-spacing: 0.3em;
-      margin-bottom: 1rem;
-    }
-
-    .section-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2.5rem, 6vw, 5rem);
-      line-height: 0.9;
-      letter-spacing: -0.01em;
-    }
-
-    .section-title em {
-      font-style: normal;
-      color: var(--neon-red);
-    }
-
-    .section-desc {
-      max-width: 550px;
-      margin-top: 1.5rem;
-      color: var(--gray-400);
-      font-size: 1.05rem;
-    }
-
-    /* === CAR GALLERY === */
-    .gallery {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 0 2rem 4rem;
-    }
-
-    .car-card {
-      position: relative;
-      margin-bottom: 6rem;
-      opacity: 0;
-      transform: translateY(60px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-
-    .car-card::after {
-      content: '';
-      position: absolute;
-      bottom: -3rem;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--neon-red), transparent);
-    }
-
-    .car-card:last-child::after {
-      display: none;
-    }
-
-    .car-card.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .card-layout {
-      position: relative;
-      border: 1px solid var(--gray-800);
-      background: var(--dark);
-      overflow: hidden;
-    }
-
-    .card-image {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-    }
-
-    .card-image img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.8s ease, filter 0.6s ease;
-      filter: saturate(0.85) contrast(1.1);
-    }
-
-    .car-card:hover .card-image img {
-      transform: scale(1.03);
-      filter: saturate(1) contrast(1.15);
-    }
-
-    .card-image::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to top,
-        rgba(10, 10, 10, 1) 0%,
-        rgba(10, 10, 10, 0.85) 25%,
-        rgba(10, 10, 10, 0.3) 50%,
-        transparent 100%
-      );
-    }
-
-    .card-rank {
-      position: absolute;
-      top: 1.5rem;
-      left: 1.5rem;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(3rem, 6vw, 5rem);
-      line-height: 1;
-      color: var(--white);
-      text-shadow: 0 0 40px rgba(255, 45, 85, 0.7);
-      z-index: 2;
-    }
-
-    .card-rank::after {
-      content: '';
-      display: block;
-      width: 50px;
-      height: 3px;
-      background: var(--neon-red);
-      margin-top: 0.3rem;
-    }
-
-    .card-content {
-      position: relative;
-      z-index: 2;
-      padding: 0 3rem 3rem;
-      margin-top: -8rem;
-    }
-
-    .card-brand {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.4em;
-      text-transform: uppercase;
-      color: var(--neon-cyan);
-      margin-bottom: 0.5rem;
-    }
-
-    .card-name {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2.5rem, 5vw, 4.5rem);
-      line-height: 0.95;
-      letter-spacing: -0.01em;
-      margin-bottom: 0.8rem;
-    }
-
-    .card-tagline {
-      font-size: 1.05rem;
-      color: var(--gray-400);
-      font-style: italic;
-      margin-bottom: 2rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--gray-800);
-      max-width: 600px;
-    }
-
-    .card-specs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .spec {
-      position: relative;
-    }
-
-    .spec-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gray-600);
-      margin-bottom: 0.3rem;
-    }
-
-    .spec-value {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.6rem;
-      color: var(--white);
-    }
-
-    .spec-value .unit {
-      font-family: 'Outfit', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 300;
-      color: var(--gray-400);
-      margin-left: 0.2rem;
-    }
-
-    .card-mods {
-      margin-top: 1.5rem;
-      padding-top: 1.2rem;
-      border-top: 1px solid var(--gray-800);
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .card-mods h4 {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.6rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--neon-red);
-      white-space: nowrap;
-    }
-
-    .mod-list {
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .mod-list li {
-      font-size: 0.7rem;
-      padding: 0.25rem 0.7rem;
-      background: var(--gray-900);
-      border: 1px solid var(--gray-800);
-      border-radius: 2px;
-      color: var(--gray-400);
-      font-family: 'JetBrains Mono', monospace;
-      letter-spacing: 0.03em;
-      transition: border-color 0.3s ease, color 0.3s ease;
-    }
-
-    .car-card:hover .mod-list li {
-      border-color: var(--gray-600);
-      color: var(--gray-400);
-    }
-
-    /* === FEATURED QUOTE === */
-    .quote-section {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 6rem 2rem;
-      text-align: center;
-      position: relative;
-    }
-
-    .quote-section::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 1px;
-      height: 80px;
-      background: linear-gradient(to bottom, transparent, var(--neon-red));
-    }
-
-    .quote-mark {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 8rem;
-      line-height: 1;
-      color: var(--neon-red);
-      opacity: 0.3;
-    }
-
-    .quote-text {
-      font-size: clamp(1.3rem, 3vw, 2rem);
-      font-weight: 300;
-      max-width: 800px;
-      margin: -2rem auto 1.5rem;
-      line-height: 1.5;
-    }
-
-    .quote-author {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--gray-600);
-    }
-
-    /* === STATS BAR === */
-    .stats-bar {
-      background: var(--gray-900);
-      border-top: 1px solid var(--gray-800);
-      border-bottom: 1px solid var(--gray-800);
-      padding: 4rem 2rem;
-    }
-
-    .stats-grid {
-      max-width: 1400px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 2rem;
-      text-align: center;
-    }
-
-    .stat-number {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      color: var(--neon-red);
-      line-height: 1;
-    }
-
-    .stat-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gray-600);
-      margin-top: 0.5rem;
-    }
-
-    /* === FOOTER === */
-    footer {
-      padding: 4rem 2rem;
-      text-align: center;
-      border-top: 1px solid var(--gray-800);
-    }
-
-    .footer-logo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2rem;
-      letter-spacing: 0.1em;
-      margin-bottom: 1rem;
-    }
-
-    .footer-logo span { color: var(--neon-red); }
-
-    .footer-text {
-      font-size: 0.8rem;
-      color: var(--gray-600);
-    }
-
-    .footer-text a {
-      color: var(--neon-cyan);
-      text-decoration: none;
-    }
-
-    /* === RESPONSIVE === */
-    @media (max-width: 900px) {
-      .card-content {
-        padding: 0 1.5rem 2rem;
-        margin-top: -5rem;
-      }
-
-      .card-specs {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .stats-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .cursor-dot, .cursor-ring { display: none; }
-    }
-
-    @media (max-width: 600px) {
-      .card-content {
-        padding: 0 1.2rem 1.5rem;
-        margin-top: -4rem;
-      }
-
-      .card-specs {
-        grid-template-columns: 1fr 1fr;
-        gap: 1rem;
-      }
-
-      .card-name {
-        font-size: clamp(2rem, 8vw, 3rem);
-      }
-
-      .card-rank {
-        font-size: 2.5rem;
-      }
-
-      .stats-grid {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-      }
-    }
-
-    /* === ANIMATIONS === */
-    .fade-in {
-      opacity: 0;
-      transform: translateY(40px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+JP:wght@300;400;700&family=Permanent+Marker&family=Rock+Salt&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/effects.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
 
@@ -591,343 +20,329 @@
   <div class="cursor-dot" id="cursorDot"></div>
   <div class="cursor-ring" id="cursorRing"></div>
 
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo">KENYI<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">Sobre</a></li>
+      <li><a href="#builds">Builds</a></li>
+      <li><a href="#content">Contenido</a></li>
+      <li><a href="#merch">Merch</a></li>
+      <li><a href="#contact">Contacto</a></li>
+    </ul>
+  </nav>
+
   <!-- HERO -->
   <section class="hero">
     <div class="hero-grid"></div>
-    <p class="hero-label">// The golden era of street performance</p>
+    <div class="speed-lines">
+      <div class="speed-line" style="top: 20%; width: 200px; animation-delay: 0s;"></div>
+      <div class="speed-line" style="top: 35%; width: 300px; animation-delay: 0.5s;"></div>
+      <div class="speed-line" style="top: 50%; width: 150px; animation-delay: 1s;"></div>
+      <div class="speed-line" style="top: 65%; width: 250px; animation-delay: 1.5s;"></div>
+      <div class="speed-line" style="top: 80%; width: 180px; animation-delay: 2s;"></div>
+    </div>
+    <div class="smoke-effect">
+      <div class="smoke-particle" style="left: 10%; animation-delay: 0s;"></div>
+      <div class="smoke-particle" style="left: 30%; animation-delay: 2s;"></div>
+      <div class="smoke-particle" style="left: 50%; animation-delay: 4s;"></div>
+      <div class="smoke-particle" style="left: 70%; animation-delay: 1s;"></div>
+      <div class="smoke-particle" style="left: 90%; animation-delay: 3s;"></div>
+    </div>
+
+    <!-- Graffiti decorations -->
+    <span class="graffiti-tag" style="top: 15%; left: 5%; font-size: 4rem;">KENYI</span>
+    <span class="graffiti-tag" style="top: 70%; right: 8%; font-size: 3rem; transform: rotate(12deg);">DRIFT</span>
+    <span class="arrow-tag" style="bottom: 20%; left: 15%;">→</span>
+
+    <p class="hero-label">// Mexican-Japanese Car Culture</p>
     <h1 class="hero-title">
-      <span>TUNED</span>
-      <span class="accent">LEGENDS</span>
+      <span>KENYI</span>
+      <span class="accent">NAKAMURA</span>
     </h1>
-    <p class="hero-sub">Los 5 autos que definieron la cultura del tuning para siempre. Desde las montanas de Japon hasta las calles del mundo.</p>
+    <p class="hero-tagline">「 止まるな、伝説になれ 」</p>
+    <p class="hero-sub">No parar hasta ser leyenda. Armado, no comprado. La fusion de dos culturas en una sola obsesion: construir, no comprar.</p>
+    <div class="hero-cta">
+      <a href="#builds" class="btn btn-primary">Ver Builds</a>
+      <a href="#contact" class="btn btn-outline">Contacto</a>
+    </div>
     <div class="scroll-indicator">
       <span>Scroll</span>
       <div class="scroll-line"></div>
     </div>
   </section>
 
-  <!-- SECTION HEADER -->
-  <div class="section-header fade-in">
-    <p class="section-number">001 / THE LINEUP</p>
-    <h2 class="section-title">CINCO <em>LEYENDAS</em><br>UNA SOLA OBSESION</h2>
-    <p class="section-desc">Cada uno de estos modelos no solo rompio records — rompio esquemas. Son la razon por la que hoy existe una industria global de aftermarket.</p>
+  <!-- ABOUT -->
+  <div class="section-header fade-in" id="about">
+    <p class="section-number">001 / EL ORIGEN</p>
+    <h2 class="section-title">DOS CULTURAS,<br>UNA <em>OBSESION</em></h2>
+    <span class="sticker" style="top: 2rem; right: 2rem;">JDM × MEX</span>
   </div>
 
-  <!-- GALLERY -->
-  <div class="gallery">
-
-    <!-- CAR 1: Nissan Skyline GT-R R34 -->
-    <article class="car-card">
-      <div class="card-layout">
-        <div class="card-image">
-          <span class="card-rank">01</span>
-          <img src="https://images.pexels.com/photos/9661480/pexels-photo-9661480.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Nissan Skyline GT-R R34" loading="lazy">
-        </div>
-        <div class="card-content">
-          <p class="card-brand">Nissan</p>
-          <h3 class="card-name">SKYLINE GT-R<br>R34</h3>
-          <p class="card-tagline">"Godzilla" — El auto que le puso nombre al miedo.</p>
-          <div class="card-specs">
-            <div class="spec">
-              <p class="spec-label">Motor</p>
-              <p class="spec-value">RB26DETT<span class="unit">2.6L TT I6</span></p>
-            </div>
-            <div class="spec">
-              <p class="spec-label">Potencia</p>
-              <p class="spec-value">280<span class="unit">HP (stock)</span></p>
-            </div>
-            <div class="spec">
-              <p class="spec-label">0-100</p>
-              <p class="spec-value">4.8<span class="unit">segundos</span></p>
-            </div>
-            <div class="spec">
-              <p class="spec-label">Traccion</p>
-              <p class="spec-value">ATTESA<span class="unit">E-TS AWD</span></p>
-            </div>
-          </div>
-          <div class="card-mods">
-            <h4>Mods Iconicos</h4>
-            <ul class="mod-list">
-              <li>Single Turbo Swap</li>
-              <li>Standalone ECU</li>
-              <li>Widebody Kit</li>
-              <li>Roll Cage</li>
-              <li>500+ WHP</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- CAR 2: Toyota Supra MK4 -->
-    <article class="car-card">
-      <div class="card-layout">
-        <div class="card-image">
-          <span class="card-rank">02</span>
-          <img src="https://images.pexels.com/photos/21404860/pexels-photo-21404860.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Toyota Supra MK4" loading="lazy">
-        </div>
-        <div class="card-content">
-          <p class="card-brand">Toyota</p>
-          <h3 class="card-name">SUPRA<br>MK4 (A80)</h3>
-          <p class="card-tagline">"El rey del 2JZ" — 1000 HP con solo cambiar el turbo.</p>
-          <div class="card-specs">
-            <div class="spec">
-              <p class="spec-label">Motor</p>
-              <p class="spec-value">2JZ-GTE<span class="unit">3.0L TT I6</span></p>
-            </div>
-            <div class="spec">
-              <p class="spec-label">Potencia</p>
-              <p class="spec-value">320<span class="unit">HP (stock)</span></p>
-            </div>
-            <div class="spec">
-              <p class="spec-label">0-100</p>
-              <p class="spec-value">4.6<span class="unit">segundos</span></p>
-            </div>
-            <div class="spec">
-              <p class="spec-label">Traccion</p>
-              <p class="spec-value">RWD<span class="unit">6MT</span></p>
-            </div>
-          </div>
-          <div class="card-mods">
-            <h4>Mods Iconicos</h4>
-            <ul class="mod-list">
-              <li>Single Turbo 88mm</li>
-              <li>Forged Internals</li>
-              <li>Flex Fuel</li>
-              <li>Sequential → Parallel</li>
-              <li>1000+ WHP</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- QUOTE BREAK -->
-    <div class="quote-section fade-in">
-      <div class="quote-mark">"</div>
-      <p class="quote-text">El tuning no es solo modificar un auto. Es la obsesion de crear algo que no existia, algo que lleva tu sello en cada tornillo.</p>
-      <p class="quote-author">— Cultura JDM, 1990s</p>
+  <section class="about">
+    <div class="about-image fade-in">
+      <img src="https://images.unsplash.com/photo-1541348263662-e068662d82af?auto=format&fit=crop&w=800&q=80" alt="Kenyi Nakamura">
+      <span class="jp-text">中村</span>
     </div>
+    <div class="about-content fade-in">
+      <h3>Mexicano de <em>corazon</em>,<br>Japones de <em>alma</em></h3>
+      <p>Nacido en Guanajuato en el 2000, Kenyi Nakamura crecio entre dos mundos. Su padre ciclista de Nueva York a Argentina, su herencia japonesa que le dio el nombre y la disciplina.</p>
+      <p>No es un reviewer mas. Es un builder. Cada auto que toca lleva su sello, cada proyecto nace de las manos, no del catalogo. "Armado, no comprado" no es un slogan — es su filosofia de vida.</p>
+      <p>Desde el drift en las montanas hasta los retos de 24 horas, Kenyi construye comunidad alrededor de una pasion genuina por la cultura automotriz japonesa con corazon mexicano.</p>
+      <div class="about-tags">
+        <span class="about-tag">Car Builder</span>
+        <span class="about-tag">YouTuber</span>
+        <span class="about-tag">Drift Culture</span>
+        <span class="about-tag">Reto Tuning</span>
+        <span class="about-tag">Tokyo Challenge</span>
+        <span class="about-tag">Merch Brand</span>
+      </div>
+    </div>
+  </section>
 
-    <!-- CAR 3: Honda Civic EG -->
-    <article class="car-card">
-      <div class="card-layout">
-        <div class="card-image">
-          <span class="card-rank">03</span>
-          <img src="https://images.pexels.com/photos/13409663/pexels-photo-13409663.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Honda Civic EG" loading="lazy">
-        </div>
-        <div class="card-content">
-          <p class="card-brand">Honda</p>
-          <h3 class="card-name">CIVIC<br>EG (1992-1995)</h3>
-          <p class="card-tagline">"VTEC yo!" — El hatchback que le gano a autos tres veces su precio.</p>
-          <div class="card-specs">
-            <div class="spec">
-              <p class="spec-label">Motor</p>
-              <p class="spec-value">B16A<span class="unit">1.6L NA I4</span></p>
-            </div>
-            <div class="spec">
-              <p class="spec-label">Potencia</p>
-              <p class="spec-value">170<span class="unit">HP (stock)</span></p>
-            </div>
-            <div class="spec">
-              <p class="spec-label">Redline</p>
-              <p class="spec-value">8,200<span class="unit">RPM</span></p>
-            </div>
-            <div class="spec">
-              <p class="spec-label">Peso</p>
-              <p class="spec-value">980<span class="unit">kg</span></p>
-            </div>
-          </div>
-          <div class="card-mods">
-            <h4>Mods Iconicos</h4>
-            <ul class="mod-list">
-              <li>B18C/B20 Swap</li>
-              <li>Individual Throttles</li>
-              <li>Coilovers</li>
-              <li> Mugen Aero</li>
-              <li>9,000 RPM Head</li>
-            </ul>
-          </div>
+  <!-- QUOTE -->
+  <div class="quote-section fade-in">
+    <div class="quote-mark">"</div>
+    <p class="quote-text">No se trata de tener el auto mas caro. Se trata de construir algo que lleve tu nombre, tu esfuerzo, tu obsesion en cada tornillo.</p>
+    <p class="quote-author">— Kenyi Nakamura</p>
+  </div>
+
+  <!-- BUILDS -->
+  <div class="section-header fade-in" id="builds">
+    <p class="section-number">002 / LOS BUILDS</p>
+    <h2 class="section-title">ARMADOS,<br>NO <em>COMPRADOS</em></h2>
+    <p class="section-desc">Cada proyecto es una historia de horas de garaje, manos sucias y la decision de construir en lugar de comprar.</p>
+    <span class="arrow-tag" style="top: 4rem; right: 5%;">→→→</span>
+  </div>
+
+  <div class="builds-grid">
+
+    <!-- Build 1: BMW C10 -->
+    <article class="build-card">
+      <div class="build-image">
+        <span class="build-year">2023</span>
+        <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=800&q=80" alt="BMW C10" loading="lazy">
+      </div>
+      <div class="build-content">
+        <h3 class="build-name">BMW C10</h3>
+        <p class="build-desc">El clasico aleman con alma de drift. Suspension coilover, angle kit y turbo que lo transformaron por completo.</p>
+        <div class="build-specs">
+          <span class="build-spec"><strong>M50</strong> Swap</span>
+          <span class="build-spec"><strong>Turbo</strong> Kit</span>
+          <span class="build-spec"><strong>Coilovers</strong></span>
+          <span class="build-spec"><strong>Angle</strong> Kit</span>
         </div>
       </div>
     </article>
 
-    <!-- CAR 4: Mazda RX-7 FD -->
-    <article class="car-card">
-      <div class="card-layout">
-        <div class="card-image">
-          <span class="card-rank">04</span>
-          <img src="https://images.pexels.com/photos/30968110/pexels-photo-30968110.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Mazda RX-7 FD" loading="lazy">
-        </div>
-        <div class="card-content">
-          <p class="card-brand">Mazda</p>
-          <h3 class="card-name">RX-7<br>FD3S</h3>
-          <p class="card-tagline">"El rotor perfecto" — Belleza aerodinamica con alma de alto giro.</p>
-          <div class="card-specs">
-            <div class="spec">
-              <p class="spec-label">Motor</p>
-              <p class="spec-value">13B-REW<span class="unit">1.3L TT Rotary</span></p>
-            </div>
-            <div class="spec">
-              <p class="spec-label">Potencia</p>
-              <p class="spec-value">255<span class="unit">HP (stock)</span></p>
-            </div>
-            <div class="spec">
-              <p class="spec-label">0-100</p>
-              <p class="spec-value">5.0<span class="unit">segundos</span></p>
-            </div>
-            <div class="spec">
-              <p class="spec-label">Peso</p>
-              <p class="spec-value">1,250<span class="unit">kg</span></p>
-            </div>
-          </div>
-          <div class="card-mods">
-            <h4>Mods Iconicos</h4>
-            <ul class="mod-list">
-              <li>Single Turbo RE-Amemiya</li>
-              <li>Bridge Port</li>
-              <li>RE雨石 Body Kit</li>
-              <li>Apexi FC</li>
-              <li>400+ WHP</li>
-            </ul>
-          </div>
+    <!-- Build 2: BMW E36 -->
+    <article class="build-card">
+      <div class="build-image">
+        <span class="build-year">2022</span>
+        <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80" alt="BMW E36" loading="lazy">
+      </div>
+      <div class="build-content">
+        <h3 class="build-name">BMW E36</h3>
+        <p class="build-desc">El primer proyecto serio. Widebody, motor preparado y la decision de hacerlo drift-ready desde dia uno.</p>
+        <div class="build-specs">
+          <span class="build-spec"><strong>Widebody</strong></span>
+          <span class="build-spec"><strong>LS</strong> Swap</span>
+          <span class="build-spec"><strong>Hydraulic</strong> E-brake</span>
+          <span class="build-spec"><strong>350+</strong> HP</span>
         </div>
       </div>
     </article>
 
-    <!-- CAR 5: Mitsubishi Lancer Evolution VIII -->
-    <article class="car-card">
-      <div class="card-layout">
-        <div class="card-image">
-          <span class="card-rank">05</span>
-          <img src="https://images.pexels.com/photos/9846088/pexels-photo-9846088.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Mitsubishi Lancer Evolution VIII" loading="lazy">
+    <!-- Build 3: Nissan S14 -->
+    <article class="build-card">
+      <div class="build-image">
+        <span class="build-year">2024</span>
+        <img src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=800&q=80" alt="Nissan S14" loading="lazy">
+      </div>
+      <div class="build-content">
+        <h3 class="build-name">NISSAN S14</h3>
+        <p class="build-desc">El Silvia que representa la fusion perfecta. SR20DET, single turbo y la estetica que define la cultura drift.</p>
+        <div class="build-specs">
+          <span class="build-spec"><strong>SR20DET</strong></span>
+          <span class="build-spec"><strong>Single</strong> Turbo</span>
+          <span class="build-spec"><strong>Standalone</strong> ECU</span>
+          <span class="build-spec"><strong>400+</strong> WHP</span>
         </div>
-        <div class="card-content">
-          <p class="card-brand">Mitsubishi</p>
-          <h3 class="card-name">LANCER<br>EVO VIII</h3>
-          <p class="card-tagline">"Rally born, street bred" — El AWD que domino cada esquina.</p>
-          <div class="card-specs">
-            <div class="spec">
-              <p class="spec-label">Motor</p>
-              <p class="spec-value">4G63T<span class="unit">2.0L Turbo I4</span></p>
-            </div>
-            <div class="spec">
-              <p class="spec-label">Potencia</p>
-              <p class="spec-value">276<span class="unit">HP (stock)</span></p>
-            </div>
-            <div class="spec">
-              <p class="spec-label">0-100</p>
-              <p class="spec-value">4.7<span class="unit">segundos</span></p>
-            </div>
-            <div class="spec">
-              <p class="spec-label">Traccion</p>
-              <p class="spec-value">AYC<span class="unit">AWC 4WD</span></p>
-            </div>
-          </div>
-          <div class="card-mods">
-            <h4>Mods Iconicos</h4>
-            <ul class="mod-list">
-              <li>FP Red Turbo</li>
-              <li>3" Exhaust</li>
-              <li>Varis Widebody</li>
-              <li>Recaro Seats</li>
-              <li>450+ WHP</li>
-            </ul>
-          </div>
+      </div>
+    </article>
+
+    <!-- Build 4: Nissan 240SX -->
+    <article class="build-card">
+      <div class="build-image">
+        <span class="build-year">2023</span>
+        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80" alt="Nissan 240SX" loading="lazy">
+      </div>
+      <div class="build-content">
+        <h3 class="build-name">NISSAN 240SX</h3>
+        <p class="build-desc">El lienzo perfecto para cualquier builder. Ligero, RWD, y con infinitas posibilidades de modificacion.</p>
+        <div class="build-specs">
+          <span class="build-spec"><strong>KA24DE</strong></span>
+          <span class="build-spec"><strong>Turbo</strong> Setup</span>
+          <span class="build-spec"><strong>Roll</strong> Cage</span>
+          <span class="build-spec"><strong>Race</strong> Seats</span>
         </div>
       </div>
     </article>
 
   </div>
 
-  <!-- STATS BAR -->
+  <!-- CONTENT / YOUTUBE -->
+  <section class="content-section" id="content">
+    <div class="content-inner">
+      <div class="section-header" style="padding-top: 0;">
+        <p class="section-number">003 / CONTENIDO</p>
+        <h2 class="section-title">MAS QUE <em>VIDEOS</em>,<br>UNA COMUNIDAD</h2>
+        <p class="section-desc">Cada video es una leccion de garaje. Desde builds completos hasta retos imposibles de 24 horas.</p>
+      </div>
+
+      <div class="content-grid stagger-children">
+
+        <div class="content-card">
+          <div class="content-thumb">
+            <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=600&q=80" alt="Reto Tuning" loading="lazy">
+            <div class="play-btn"></div>
+          </div>
+          <div class="content-info">
+            <h4>Reto Tuning: 24 Horas para Transformar un Auto</h4>
+            <p>El desafio mas extremo del canal</p>
+            <p class="content-views">1.2M views</p>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="content-thumb">
+            <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=600&q=80" alt="Drift Mountain" loading="lazy">
+            <div class="play-btn"></div>
+          </div>
+          <div class="content-info">
+            <h4>Drift en las Montanas de Mexico</h4>
+            <p>Adrenalina pura en curvas cerradas</p>
+            <p class="content-views">890K views</p>
+          </div>
+        </div>
+
+        <div class="content-card">
+          <div class="content-thumb">
+            <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=600&q=80" alt="Build Complete" loading="lazy">
+            <div class="play-btn"></div>
+          </div>
+          <div class="content-info">
+            <h4>Tokyo Challenge: El Evento que Unio Dos Culturas</h4>
+            <p>La comunidad JDM mas grande de LATAM</p>
+            <p class="content-views">2.1M views</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MERCH -->
+  <div class="section-header fade-in" id="merch">
+    <p class="section-number">004 / MERCH</p>
+    <h2 class="section-title">LLEVA LA <em>CULTURA</em><br>CONTIGO</h2>
+    <span class="sticker" style="top: 3rem; right: 3%;">ARMADO</span>
+  </div>
+
+  <section class="merch-section">
+    <div class="merch-grid stagger-children">
+
+      <div class="merch-item">
+        <div class="merch-image">
+          <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=400&q=80" alt="T-Shirt" loading="lazy">
+        </div>
+        <div class="merch-info">
+          <p class="merch-name">Tee "Armado No Comprado"</p>
+          <p class="merch-price">$450 MXN</p>
+        </div>
+      </div>
+
+      <div class="merch-item">
+        <div class="merch-image">
+          <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=400&q=80" alt="Hoodie" loading="lazy">
+        </div>
+        <div class="merch-info">
+          <p class="merch-name">Hoodie "No Parar"</p>
+          <p class="merch-price">$890 MXN</p>
+        </div>
+      </div>
+
+      <div class="merch-item">
+        <div class="merch-image">
+          <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=400&q=80" alt="Sticker Pack" loading="lazy">
+        </div>
+        <div class="merch-info">
+          <p class="merch-name">Sticker Pack JDM</p>
+          <p class="merch-price">$150 MXN</p>
+        </div>
+      </div>
+
+      <div class="merch-item">
+        <div class="merch-image">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?auto=format&fit=crop&w=400&q=80" alt="Air Freshener" loading="lazy">
+        </div>
+        <div class="merch-info">
+          <p class="merch-name">Air Freshener Kenyi</p>
+          <p class="merch-price">$80 MXN</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STATS -->
   <div class="stats-bar fade-in">
     <div class="stats-grid">
       <div>
-        <p class="stat-number">1989-2007</p>
-        <p class="stat-label">Era Dorada</p>
+        <p class="stat-number">500K+</p>
+        <p class="stat-label">Seguidores</p>
       </div>
       <div>
-        <p class="stat-number">5</p>
-        <p class="stat-label">Marcas Legendarias</p>
+        <p class="stat-number">4</p>
+        <p class="stat-label">Builds Activos</p>
       </div>
       <div>
-        <p class="stat-number">2,000+</p>
-        <p class="stat-label">HP Maximo Registrado</p>
+        <p class="stat-number">10M+</p>
+        <p class="stat-label">Views Totales</p>
       </div>
       <div>
         <p class="stat-number">∞</p>
-        <p class="stat-label">Legado Imperecedero</p>
+        <p class="stat-label">Obsesion</p>
       </div>
     </div>
   </div>
 
+  <!-- CONTACT -->
+  <section class="contact-section fade-in" id="contact">
+    <p class="section-number" style="margin-bottom: 2rem;">005 / CONECTA</p>
+    <h2 class="contact-title">HAGAMOS<br>ALGO <em>LEGENDARIO</em></h2>
+    <p class="contact-subtitle">Colaboraciones, eventos, retos o simplemente hablar de autos. Siempre hay espacio para otro obsesionado.</p>
+    <a href="mailto:contacto@kenyinakamura.com" class="btn btn-primary">Escribime</a>
+    <div class="social-links">
+      <a href="https://youtube.com/@kenyinakamura" class="social-link" target="_blank" rel="noopener">YT</a>
+      <a href="https://instagram.com/kenjikuun" class="social-link" target="_blank" rel="noopener">IG</a>
+      <a href="https://tiktok.com/@kenyinakamura" class="social-link" target="_blank" rel="noopener">TT</a>
+      <a href="https://kenyinakamura.com" class="social-link" target="_blank" rel="noopener">WEB</a>
+    </div>
+  </section>
+
   <!-- FOOTER -->
   <footer>
-    <p class="footer-logo">TUNED<span>.</span></p>
-    <p class="footer-text">Hecho con obsesion y cafeina. Las imagenes son de <a href="https://www.pexels.com" target="_blank">Pexels</a>.</p>
+    <div class="footer-inner">
+      <div class="footer-logo">KENYI<span>.</span></div>
+      <p class="footer-credit">
+        Sitio desarrollado por <a href="https://github.com/luistoraya" target="_blank" rel="noopener">Luis Toraya</a>
+      </p>
+      <p class="footer-copy">© 2026 KENYI NAKAMURA</p>
+    </div>
   </footer>
 
-  <script>
-    // Custom cursor
-    const dot = document.getElementById('cursorDot');
-    const ring = document.getElementById('cursorRing');
-    let mouseX = 0, mouseY = 0;
-    let ringX = 0, ringY = 0;
-
-    document.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      dot.style.left = mouseX - 4 + 'px';
-      dot.style.top = mouseY - 4 + 'px';
-    });
-
-    function animateRing() {
-      ringX += (mouseX - ringX) * 0.15;
-      ringY += (mouseY - ringY) * 0.15;
-      ring.style.left = ringX + 'px';
-      ring.style.top = ringY + 'px';
-      requestAnimationFrame(animateRing);
-    }
-    animateRing();
-
-    // Hover effect on cards
-    document.querySelectorAll('.car-card').forEach(card => {
-      card.addEventListener('mouseenter', () => {
-        ring.style.width = '60px';
-        ring.style.height = '60px';
-        ring.style.borderColor = 'var(--neon-cyan)';
-      });
-      card.addEventListener('mouseleave', () => {
-        ring.style.width = '40px';
-        ring.style.height = '40px';
-        ring.style.borderColor = 'var(--neon-red)';
-      });
-    });
-
-    // Intersection Observer for scroll animations
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-    document.querySelectorAll('.car-card, .fade-in').forEach(el => {
-      observer.observe(el);
-    });
-
-    // Parallax on hero
-    window.addEventListener('scroll', () => {
-      const scrolled = window.scrollY;
-      const hero = document.querySelector('.hero-title');
-      if (hero && scrolled < window.innerHeight) {
-        hero.style.transform = `translateY(${scrolled * 0.3}px)`;
-        hero.style.opacity = 1 - (scrolled / window.innerHeight);
-      }
-    });
-  </script>
+  <script src="js/main.js"></script>
 
 </body>
 </html>

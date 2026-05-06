@@ -1,0 +1,174 @@
+/* ========================================
+   EFFECTS — Cursor, animations, decorative elements
+   ======================================== */
+
+/* === CUSTOM CURSOR === */
+.cursor-dot {
+  width: 8px; height: 8px;
+  background: var(--neon-red);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+  mix-blend-mode: difference;
+  transition: transform 0.15s ease;
+}
+
+.cursor-ring {
+  width: 40px; height: 40px;
+  border: 1.5px solid var(--neon-red);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 10000;
+  mix-blend-mode: difference;
+  transition: transform 0.3s ease, width 0.3s ease, height 0.3s ease;
+  transform: translate(-50%, -50%);
+}
+
+/* === HERO GRID === */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 23, 68, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 23, 68, 0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+}
+
+/* === SPEED LINES === */
+.speed-lines {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.2;
+}
+
+.speed-line {
+  position: absolute;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--neon-red), transparent);
+  box-shadow: 0 0 10px var(--neon-red);
+  animation: speedLine 2s linear infinite;
+}
+
+@keyframes speedLine {
+  0% { transform: translateX(-100%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateX(200vw); opacity: 0; }
+}
+
+/* === SMOKE EFFECT === */
+.smoke-effect {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.9), transparent);
+  pointer-events: none;
+}
+
+.smoke-particle {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 23, 68, 0.1), transparent);
+  filter: blur(20px);
+  animation: smokeFloat 8s ease-in-out infinite;
+}
+
+@keyframes smokeFloat {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+  50% { transform: translateY(-60px) scale(1.3); opacity: 0.1; }
+}
+
+/* === FADE UP ANIMATION === */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === SPRAY DRIP EFFECT === */
+.spray-drip {
+  position: absolute;
+  width: 4px;
+  background: var(--accent);
+  opacity: 0.3;
+  border-radius: 0 0 50% 50%;
+  animation: drip 3s ease-in-out infinite;
+}
+
+@keyframes drip {
+  0%, 100% { height: 0; opacity: 0.3; }
+  50% { height: 40px; opacity: 0.15; }
+}
+
+/* === SKETCHY BORDER === */
+.sketchy-border {
+  position: relative;
+}
+
+.sketchy-border::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--accent);
+  opacity: 0.4;
+  clip-path: polygon(
+    0% 2%, 3% 0%, 7% 1%, 12% 0%, 18% 2%, 25% 0%, 32% 1%, 38% 0%, 45% 2%, 52% 0%, 58% 1%, 65% 0%, 72% 2%, 78% 0%, 85% 1%, 92% 0%, 97% 2%, 100% 0%,
+    100% 98%, 97% 100%, 92% 99%, 85% 100%, 78% 98%, 72% 100%, 65% 99%, 58% 100%, 52% 98%, 45% 100%, 38% 99%, 32% 100%, 25% 98%, 18% 100%, 12% 99%, 7% 100%, 3% 98%, 0% 100%,
+    0% 2%
+  );
+  pointer-events: none;
+}
+
+/* === GRAFFITI TAGS === */
+.graffiti-tag {
+  position: absolute;
+  font-family: 'Permanent Marker', cursive;
+  color: var(--neon-red);
+  opacity: 0.15;
+  pointer-events: none;
+  user-select: none;
+  transform: rotate(-8deg);
+}
+
+/* === ARROW TAGS === */
+.arrow-tag {
+  position: absolute;
+  font-family: 'Permanent Marker', cursive;
+  color: var(--neon-red);
+  opacity: 0.2;
+  font-size: 2rem;
+  transform: rotate(-15deg);
+  pointer-events: none;
+}
+
+/* === SCROLL ANIMATIONS === */
+.fade-in {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* === STAGGER CHILDREN === */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.stagger-children.visible > *:nth-child(1) { transition-delay: 0s; opacity: 1; transform: translateY(0); }
+.stagger-children.visible > *:nth-child(2) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
+.stagger-children.visible > *:nth-child(3) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
+.stagger-children.visible > *:nth-child(4) { transition-delay: 0.3s; opacity: 1; transform: translateY(0); }
+.stagger-children.visible > *:nth-child(5) { transition-delay: 0.4s; opacity: 1; transform: translateY(0); }
+.stagger-children.visible > *:nth-child(6) { transition-delay: 0.5s; opacity: 1; transform: translateY(0); }
